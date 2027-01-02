@@ -14,10 +14,10 @@ class HomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppStyles.bgColor, // Light grey background so white cards pop
+      backgroundColor: AppStyles.bgColor,
       body: ListView(
         children: [
-          const SizedBox(height: 40), // Top breathing room
+          const SizedBox(height: 40),
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 20),
             child: Column(
@@ -48,26 +48,33 @@ class HomeScreen extends StatelessWidget {
                   ],
                 ),
                 const SizedBox(height: 25),
-                // White Rounded Search Bar
-                Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(10),
-                    color: const Color(0xFFF4F6FD),
-                  ),
-                  child: const Row(
-                    children: [
-                      Icon(
-                        FluentIcons.search_24_regular,
-                        color: Color(0xFFBFC205),
+                // Search Bar
+                TextField(
+                  textInputAction: TextInputAction.search,
+                  onSubmitted: (value) {
+                    if (value.trim().isEmpty) return;
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) => AllTickets(query: value),
                       ),
-                      SizedBox(width: 5),
-                      Text("Search"),
-                    ],
+                    );
+                  },
+                  decoration: InputDecoration(
+                    hintText: "Search",
+                    prefixIcon: const Icon(
+                      FluentIcons.search_24_regular,
+                      color: Color(0xFFBFC205),
+                    ),
+                    filled: true,
+                    fillColor: const Color(0xFFF4F6FD),
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(10),
+                      borderSide: BorderSide.none,
+                    ),
                   ),
                 ),
                 const SizedBox(height: 40),
-                // Reusable Section Header (Step 3)
                 AppDoubleText(
                   bigText: 'Upcoming Flights',
                   smallText: 'View all',
@@ -80,9 +87,13 @@ class HomeScreen extends StatelessWidget {
                 SingleChildScrollView(
                   scrollDirection: Axis.horizontal,
                   child: Row(
-                    children: ticketList
-                        .map((singleTicket) => TicketView(ticket: singleTicket))
-                        .toList(),
+                    children: [
+                      for (var i = 0; i < ticketList.length; i++)
+                        GestureDetector(
+                          onTap: () => openTicket(context, i),
+                          child: TicketView(ticket: ticketList[i]),
+                        ),
+                    ],
                   ),
                 ),
                 const SizedBox(height: 40),

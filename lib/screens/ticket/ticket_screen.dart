@@ -3,10 +3,12 @@ import 'package:flutter/material.dart';
 import '../../base/res/media.dart';
 import '../../base/res/styles/app_styles.dart';
 import '../../base/utils/app_json.dart';
+import '../../base/utils/booking_service.dart';
 import '../../base/widgets/app_column_text_layout.dart';
 import '../../base/widgets/app_layoutbuilder_widget.dart';
 import '../../base/widgets/ticket_view.dart';
 import '../../base/widgets/app_ticket_tabs.dart';
+import 'my_bookings_screen.dart';
 import 'widgets/ticket_positioned_circles.dart';
 
 class TicketScreen extends StatefulWidget {
@@ -28,6 +30,20 @@ class _TicketScreenState extends State<TicketScreen> {
     super.didChangeDependencies();
   }
 
+  Future<void> _book() async {
+    final messenger = ScaffoldMessenger.of(context);
+    try {
+      await BookingService.add(ticketList[ticketIndex]);
+      messenger.showSnackBar(
+        const SnackBar(content: Text("Ticket booked")),
+      );
+    } catch (e) {
+      messenger.showSnackBar(
+        SnackBar(content: Text("Booking failed: $e")),
+      );
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -35,6 +51,15 @@ class _TicketScreenState extends State<TicketScreen> {
       appBar: AppBar(
         title: const Text("Tickets"),
         backgroundColor: AppStyles.bgColor,
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.push(
+              context,
+              MaterialPageRoute(builder: (_) => const MyBookingsScreen()),
+            ),
+            child: const Text("My Bookings"),
+          ),
+        ],
       ),
       body: Stack(
         children: [
@@ -117,7 +142,7 @@ class _TicketScreenState extends State<TicketScreen> {
                           children: [
                             Row(
                               children: [
-                                Image.asset(AppMedia.logo, scale: 11),
+                                const Icon(Icons.credit_card, size: 32, color: Colors.indigo),
                                 Text(
                                   " *** 2462",
                                   style: AppStyles.headLineStyle3,
@@ -168,6 +193,15 @@ class _TicketScreenState extends State<TicketScreen> {
                     ),
                   ),
                 ),
+              ),
+              const SizedBox(height: 20),
+              ElevatedButton(
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: AppStyles.primaryColor,
+                  foregroundColor: Colors.white,
+                ),
+                onPressed: _book,
+                child: const Text("Book Ticket"),
               ),
               const SizedBox(height: 20),
               // Colorful ticket preview at bottom

@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
-import '../../../base/res/media.dart';
-import '../../../base/res/styles/app_styles.dart';
+import '../res/styles/app_styles.dart';
 
 class TicketPromotion extends StatelessWidget {
   const TicketPromotion({super.key});
@@ -35,8 +34,7 @@ class TicketPromotion extends StatelessWidget {
                   borderRadius: BorderRadius.circular(12),
                   image: const DecorationImage(
                     fit: BoxFit.cover,
-                    // Swap to AssetImage("assets/images/plane_sit.jpg") if you added it
-                    image: AssetImage(AppMedia.logo),
+                    image: AssetImage('assets/images/plane.jpg'),
                   ),
                 ),
               ),
@@ -54,7 +52,8 @@ class TicketPromotion extends StatelessWidget {
             Stack(
               children: [
                 Container(
-                  padding: const EdgeInsets.symmetric(vertical: 15, horizontal: 15),
+                  padding: const EdgeInsets.symmetric(
+                      vertical: 15, horizontal: 15),
                   width: size.width * 0.44,
                   height: 210,
                   decoration: BoxDecoration(
@@ -101,7 +100,8 @@ class TicketPromotion extends StatelessWidget {
             ),
             const SizedBox(height: 15),
             Container(
-              padding: const EdgeInsets.symmetric(vertical: 15, horizontal: 15),
+              padding:
+              const EdgeInsets.symmetric(vertical: 15, horizontal: 15),
               width: size.width * 0.44,
               height: 210,
               decoration: BoxDecoration(
@@ -112,7 +112,8 @@ class TicketPromotion extends StatelessWidget {
                 children: [
                   Text(
                     "Take Love",
-                    style: AppStyles.headLineStyle2.copyWith(color: Colors.white),
+                    style:
+                    AppStyles.headLineStyle2.copyWith(color: Colors.white),
                   ),
                 ],
               ),

@@ -1,3 +1,4 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import '../../base/res/media.dart';
 import '../../base/res/styles/app_styles.dart';
@@ -81,11 +82,14 @@ class ProfileScreen extends StatelessWidget {
                 ],
               ),
               Expanded(child: Container()),
-              Text(
-                "Edit",
-                style: TextStyle(
-                  color: AppStyles.primaryColor,
-                  fontWeight: FontWeight.w300,
+              TextButton(
+                onPressed: () => FirebaseAuth.instance.signOut(),
+                child: Text(
+                  "Logout",
+                  style: TextStyle(
+                    color: AppStyles.primaryColor,
+                    fontWeight: FontWeight.w500,
+                  ),
                 ),
               ),
             ],

@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import '../res/styles/app_styles.dart';
-import '../res/media.dart';
 
 class Hotel extends StatelessWidget {
   final Map<String, dynamic> hotel;
@@ -28,10 +27,9 @@ class Hotel extends StatelessWidget {
             decoration: BoxDecoration(
               color: AppStyles.primaryColor,
               borderRadius: BorderRadius.circular(12),
-              image: const DecorationImage(
+              image: DecorationImage(
                 fit: BoxFit.cover,
-                // Using AppMedia.logo for now so it won't crash if hotel images aren't in assets yet
-                image: AssetImage(AppMedia.logo),
+                image: AssetImage('assets/images/${hotel['image']}'),
               ),
             ),
           ),
@@ -40,7 +38,8 @@ class Hotel extends StatelessWidget {
             padding: const EdgeInsets.only(left: 15),
             child: Text(
               hotel['place'],
-              style: AppStyles.headLineStyle1.copyWith(color: AppStyles.kakiColor),
+              style: AppStyles.headLineStyle1
+                  .copyWith(color: AppStyles.kakiColor),
             ),
           ),
           const SizedBox(height: 5),
@@ -56,7 +55,8 @@ class Hotel extends StatelessWidget {
             padding: const EdgeInsets.only(left: 15),
             child: Text(
               "\$${hotel['price']}/night",
-              style: AppStyles.headLineStyle1.copyWith(color: AppStyles.kakiColor),
+              style: AppStyles.headLineStyle1
+                  .copyWith(color: AppStyles.kakiColor),
             ),
           ),
         ],
